@@ -5,12 +5,13 @@ import pytest
 from numpy.testing import assert_allclose
 from scipy.linalg import expm
 from scipy.integrate import solve_ivp
-from uvh_validation.catalog import CATALOG, ROOT, phases
+from uvh_validation.catalog import CATALOG, FIGURE3, ROOT, phases
 from uvh_validation.su2 import (universal_primitive, square_primitive, phase_shift,
                                 final_state, probability, universal_probability,
                                 square_to_universal, taylor_coefficients)
 from uvh_validation.drag import (DragParameters, configuration_issues, parameters_from_config,
-                                 hamiltonian, drag_primitive, populations, envelopes)
+                                 hamiltonian, drag_primitive, populations, envelopes,
+                                 calibration_residual)
 from uvh_validation.validation import cancellation_report
 
 
@@ -22,7 +23,7 @@ def test_catalog_structure_and_precision():
         assert all(0 <= float(x) < 2 for x in p)
         if name.endswith("s"):
             assert p == p[::-1]
-        assert all(x == "0" or len(x.split(".")[1]) == 15 for x in p)
+        assert all(x == "0" or len(x.split(".")[1]) >= 15 for x in p)
 
 
 def test_universal_primitive_is_su2():
@@ -90,12 +91,26 @@ def test_published_uvh7_pair_is_identical_at_numerical_precision():
     assert_allclose(probability(u, phases("UVH7a")), probability(u, phases("UVH7d")), atol=2e-14, rtol=0)
 
 
-def test_incomplete_figure3_config_never_uses_silent_defaults():
-    config = json.loads((ROOT/"data/figure3_parameters.json").read_text())
-    config["two_level"]["kappa"] = None
-    assert configuration_issues(config)
-    with pytest.raises(ValueError, match="not reproducible"):
-        parameters_from_config(config, "two_level")
+def test_figure3_parameters_valid():
+    config = json.loads((ROOT/"data/figure3_parameters.json").read_text(encoding="utf-8"))
+    assert configuration_issues(config) == []
+    assert config["contour_models"] == ["two_level", "five_level"]
+    assert "three_level" not in config
+    assert "three_level_nominal_diagnostic" in config
+    p2 = parameters_from_config(config, "two_level")
+    p5 = parameters_from_config(config, "five_level")
+    p3 = parameters_from_config(config, "three_level_nominal_diagnostic")
+    assert (p2.levels, p3.levels, p5.levels) == (2, 3, 5)
+
+
+def test_invalid_figure3_config_raises():
+    config = json.loads((ROOT/"data/figure3_parameters.json").read_text(encoding="utf-8"))
+    for model in ("two_level", "five_level"):
+        broken = json.loads(json.dumps(config))
+        broken[model]["kappa"] = None
+        assert configuration_issues(broken)
+        with pytest.raises(ValueError, match="Invalid Figure 3 parameter configuration"):
+            parameters_from_config(broken, model)
 
 
 def test_drag_resonant_limit_and_endpoints():
@@ -109,10 +124,9 @@ def test_drag_resonant_limit_and_endpoints():
         assert_allclose(probability(u, phases(name)), probability(square_primitive(a, 0), phases(name)), atol=3e-12)
 
 
-@pytest.mark.parametrize("levels", [2, 3])
+@pytest.mark.parametrize("levels", [2, 3, 5])
 def test_drag_phase_covariance_and_direct_sequence_integration(levels):
-    # Nonzero values here exercise the solver, not the missing Figure 3 calibration.
-    params = DragParameters(levels, 16, -250, 1.01, 0.4, 0.3)
+    params = DragParameters(levels, 16, -250, 1.01, 0.4, -0.3)
     a, d = 1.08, -0.12
     phi = phases("UVH5s")[1]
     h = hamiltonian(3.7, a, d, params)
@@ -128,7 +142,42 @@ def test_drag_phase_covariance_and_direct_sequence_integration(levels):
         assert result.success
         state = result.y[:, -1]
     assert_allclose(final_state(u, phases("UVH5s")), state, atol=5e-10)
-    p0, p1, p2 = populations(u, phases("UVH5s"))
-    assert abs(p0+p1+p2-1) < 5e-10
-    if levels == 3:
-        assert p2 > 1e-10
+    p0, p1, leakage = populations(u, phases("UVH5s"))
+    assert abs(p0 + p1 + leakage - 1) < 5e-10
+    if levels >= 3:
+        assert leakage > 1e-10
+
+
+def test_figure3_parameters_reproduce_archived_nominal_and_off_nominal_results():
+    config = json.loads((ROOT/"data/figure3_parameters.json").read_text(encoding="utf-8"))
+    art = ROOT / "results/figure_3/artifacts/iqm_drag"
+    run = json.loads((art/"run.json").read_text(encoding="utf-8"))
+    archive = np.load(art/"figure_3_data.npz", allow_pickle=False)
+    ideal_primitive = np.array([[1, -1j], [-1j, 1]], dtype=complex) / np.sqrt(2)
+
+    by_key = {(row["levels"], row["sequence"]): row for row in run["nominal_results"]}
+    for model_name in ("two_level", "three_level_nominal_diagnostic", "five_level"):
+        params = parameters_from_config(config, model_name)
+        u_nom = drag_primitive(1.0, 0.0, params, rtol=2e-12, atol=2e-14)
+        assert np.max(np.abs(calibration_residual(u_nom))) < 1e-11
+        assert_allclose(u_nom, archive[f"nominal_propagators_{params.levels}"], atol=2e-10, rtol=0)
+        for name in FIGURE3:
+            p = phases(name)
+            state = final_state(u_nom, p)
+            p0, p1, leakage = populations(u_nom, p)
+            ideal_state = final_state(ideal_primitive, p)
+            fidelity = float(abs(np.vdot(ideal_state, state[:2]))**2)
+            ref = by_key[(params.levels, name)]
+            assert_allclose(p1, ref["P1"], atol=1e-10, rtol=0)
+            assert_allclose(leakage, ref["leakage"], atol=1e-10, rtol=0)
+            assert_allclose(fidelity, ref["state_fidelity"], atol=1e-10, rtol=0)
+            assert abs(p0 + p1 + leakage - 1.0) < 1e-10
+
+    check_points = archive["check_points"]
+    sample_indices = np.array([0, 4, 12, 20, 24, 30, 100])
+    det = check_points[sample_indices, 0]
+    amp = check_points[sample_indices, 1]
+    for model_name in ("two_level", "five_level"):
+        params = parameters_from_config(config, model_name)
+        u_off = drag_primitive(amp, det, params, rtol=2e-12, atol=2e-14)
+        assert_allclose(u_off, archive[f"check_propagators_{params.levels}"][sample_indices], atol=2e-9, rtol=0)

@@ -1,6 +1,6 @@
 # IQM Garnet single-qubit calibration
 
-This repository analyzes two IQM Garnet quality-metric snapshots from **5 and
+This directory analyzes two IQM Garnet quality-metric snapshots from **5 and
 15 September 2026**. It contains the original JSON files, a reproducible
 Jupyter notebook, a selected machine-readable dataset, and figures. The analysis
 covers 20 qubits and seven single-qubit quantities per date: **280 observations**

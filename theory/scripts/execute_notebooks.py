@@ -7,6 +7,41 @@ import nbformat
 from nbclient import NotebookClient
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from uvh_validation.drag import configuration_issues
+
+
+def _verify_figure3_outputs():
+    config_path = ROOT / "data/figure3_parameters.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    issues = configuration_issues(config)
+    if issues:
+        print("Invalid Figure 3 parameter configuration:\n" + "\n".join(issues), file=sys.stderr)
+        return 2
+    drag_report = ROOT / "results/figure_3/artifacts/iqm_drag/run.json"
+    drag_pdf = ROOT / "results/figure_3/figure_3_iqm_two_vs_five_level_drag.pdf"
+    if not drag_report.exists():
+        print("Figure 3 run.json was not generated.", file=sys.stderr)
+        return 2
+    if not drag_pdf.exists():
+        print("Figure 3 PDF was not generated.", file=sys.stderr)
+        return 2
+    report = json.loads(drag_report.read_text(encoding="utf-8"))
+    if report["model"]["levels"] != [2, 5]:
+        print(f"Expected two- and five-level contours, got {report['model']['levels']}", file=sys.stderr)
+        return 2
+    omega_ref_MHz = float(config["omega_ref_MHz"])
+    for key, lvl in (("two_level", "2"), ("three_level_nominal_diagnostic", "3"), ("five_level", "5")):
+        cal = report["calibrations"][lvl]
+        if abs(cal["gain"] - config[key]["kappa"]) > 1e-10:
+            print(f"Calibration kappa mismatch for {key}", file=sys.stderr)
+            return 2
+        if abs(cal["offset"] * omega_ref_MHz - config[key]["carrier_offset_MHz"]) > 1e-8:
+            print(f"Calibration carrier offset mismatch for {key}", file=sys.stderr)
+            return 2
+    return 0
 
 
 def main():
@@ -44,11 +79,9 @@ def main():
     if drag_report.exists():
         report = json.loads(drag_report.read_text(encoding="utf-8"))
         print(f"figure_3: {len(report['sequence_names'])} sequences; "
-              f"nominal and grid checks recorded", flush=True)
+              f"models {report['model']['levels']}; nominal and grid checks recorded", flush=True)
     if args.require_figure3:
-        if not drag_report.exists():
-            print("Figure 3 run.json was not generated.", file=sys.stderr)
-            return 2
+        return _verify_figure3_outputs()
     return 0
 
 

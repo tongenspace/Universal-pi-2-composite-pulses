@@ -39,7 +39,7 @@ def square_primitive(amplitude_ratio, detuning_ratio):
 
 
 def phase_shift(primitive, phase):
-    """D U D^dagger, D_jj=exp(-i*j*phase), for two or three levels."""
+    """D U D^dagger, D_jj=exp(-i*j*phase), for any number of levels."""
     dimension = primitive.shape[-1]
     if primitive.shape[-2] != dimension:
         raise ValueError("A square propagator is required.")

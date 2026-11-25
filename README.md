@@ -33,7 +33,23 @@ For the theory notebooks, start with a fresh environment:
 ```sh
 python -m pip install -r theory/requirements.txt
 python -m pytest -q theory/tests
-python theory/scripts/execute_notebooks.py
+python theory/scripts/execute_notebooks.py --require-figure3
+```
+
+To regenerate only Figure 3 (two- and five-level cosine-DRAG contours plus the
+three-level nominal diagnostic) from `theory/data/figure3_parameters.json` and
+`theory/data/pulses.json`, run:
+
+```sh
+python theory/scripts/execute_notebooks.py --only drag --require-figure3
+```
+
+For a fast non-Jupyter verification of `theory/data/figure3_parameters.json`
+against the archived Figure 3 grids (or a standalone full recomputation with
+`--recompute`), run:
+
+```sh
+python theory/scripts/reproduce_figure3.py --verify
 ```
 
 The theory runner executes the fixed square-pulse and DRAG notebooks in
@@ -63,11 +79,15 @@ per-qubit values and ensemble means with standard errors from those arrays.
 The checked-in processed tables and PDF panels allow inspection without
 rerunning the notebooks.
 
-The theory notebooks use fixed inputs in `theory/data/`. The Figures 1–2
-notebook reports numerical checks for the listed phases and regenerates the
-panels. Figure 3 stores its calculation settings and diagnostics with the
-figure data. Its contour figure has four rows (UVH1s, UVH5s, UVH9s, and
-UVH13s) and two columns (two- and five-level models).
+The theory workflows use fixed inputs in `theory/data/pulses.json` (phase
+catalog) and `theory/data/figure3_parameters.json` (cosine-DRAG pulse,
+anharmonicity, and per-model calibration parameters). The Figures 1–2 notebook
+verifies every bivariate Taylor cancellation condition, evaluates the
+finite-disk areas, and regenerates the square-pulse contour panels. Figure 3
+compares two- and five-level transmon cosine-DRAG contours for UVH1s, UVH5s,
+UVH9s, and UVH13s, stores its numerical grids and diagnostics under
+`theory/results/figure_3/artifacts/iqm_drag/`, and records a separate
+three-level nominal-point leakage diagnostic.
 
 The calibration section retains PRX and readout errors, T1, Ramsey T2, and
 echo T2. Its data describe the device snapshots; they are not estimates of
