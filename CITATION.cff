@@ -12,6 +12,6 @@ authors:
     given-names: Andon A.
   - family-names: Vitanov
     given-names: Nikolay V.
-version: 1.0.0
-date-released: 2026-09-30
+version: 1.1.0
+date-released: 2026-12-01
 url: "https://github.com/tongenspace/Universal-pi-2-composite-pulses"

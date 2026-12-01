@@ -1,4 +1,4 @@
-job_id,family,panel,circuit_idx,circuit,sweep_idx,epsilon,detuning_Hz,detuning_MHz,n_qubits,p1_mean,sample_std_across_qubits,sem_across_qubits
+job_id,family,panel,circuit_idx,circuit,sweep_idx,eta,detuning_Hz,detuning_MHz,n_qubits,p1_mean,sample_std_across_qubits,sem_across_qubits
 01a0a594-d17f-7f32-a6dc-5cd1766b125b,s,A,0,standard_pi_2,0,-0.2,0.0,0.0,20.0,0.34443359375,0.02040869295229795,0.004563522477325909
 01a0a594-d17f-7f32-a6dc-5cd1766b125b,s,A,0,standard_pi_2,1,-0.18666666666666668,0.0,0.0,20.0,0.361474609375,0.0264029039741784,0.005903868808966225
 01a0a594-d17f-7f32-a6dc-5cd1766b125b,s,A,0,standard_pi_2,2,-0.17333333333333334,0.0,0.0,20.0,0.36396484375,0.01770076688477098,0.003958011800822509

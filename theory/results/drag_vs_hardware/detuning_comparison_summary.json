@@ -1,5 +1,5 @@
 {
-  "description": "Zero-fit comparison of the nominal five-level cosine-DRAG model (Section IV C) against IQM Garnet 20-qubit ensemble Panel C detuning sweeps (epsilon = 0, Delta/(2*pi) in [-9, 9] MHz).",
+  "description": "Zero-fit comparison of the nominal five-level cosine-DRAG model (Section IV C) against IQM Garnet 20-qubit ensemble Panel C detuning sweeps (eta = 0, Delta/(2*pi) in [-9, 9] MHz).",
   "model": {
     "source": "theory/data/figure3_parameters.json (five_level)",
     "levels": 5,

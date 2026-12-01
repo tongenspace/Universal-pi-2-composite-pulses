@@ -53,7 +53,7 @@ python theory/scripts/reproduce_figure3.py --verify
 ```
 
 To verify the nominal five-level DRAG model of Section IV C against the
-archived IQM Garnet Panel C detuning sweeps ($\epsilon = 0$,
+archived IQM Garnet Panel C detuning sweeps ($\eta = 0$,
 $\Delta/2\pi \in [-9, 9]\,\mathrm{MHz}$) and regenerate the comparison figure
 and tables under `theory/results/drag_vs_hardware/`, run:
 

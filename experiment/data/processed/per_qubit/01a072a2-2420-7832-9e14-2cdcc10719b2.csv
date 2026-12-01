@@ -1,4 +1,4 @@
-job_id,family,panel,qubit,logical_q,circuit_idx,circuit,sweep_idx,epsilon,detuning_Hz,detuning_MHz,n1,shots,p1_raw
+job_id,family,panel,qubit,logical_q,circuit_idx,circuit,sweep_idx,eta,detuning_Hz,detuning_MHz,n1,shots,p1_raw
 01a072a2-2420-7832-9e14-2cdcc10719b2,a,A,QB18,0,0,standard_pi_2,0,-0.2,0.0,0.0,357,1024,0.3486328125
 01a072a2-2420-7832-9e14-2cdcc10719b2,a,A,QB18,0,0,standard_pi_2,1,-0.18666666666666668,0.0,0.0,353,1024,0.3447265625
 01a072a2-2420-7832-9e14-2cdcc10719b2,a,A,QB18,0,0,standard_pi_2,2,-0.17333333333333334,0.0,0.0,332,1024,0.32421875

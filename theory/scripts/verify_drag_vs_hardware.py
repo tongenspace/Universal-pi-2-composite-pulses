@@ -3,7 +3,7 @@
 Compares the unadjusted five-level cosine-DRAG model of Section IV C
 (theory/data/figure3_parameters.json and theory/data/pulses.json) against the
 archived 20-qubit ensemble detuning sweeps at zero amplitude error (Panel C,
-epsilon = 0, Delta/(2*pi) in [-9, 9] MHz) under experiment/data/processed/figure_data/.
+eta = 0, Delta/(2*pi) in [-9, 9] MHz) under experiment/data/processed/figure_data/.
 
 No parameters are fitted to the hardware measurements. All frequencies in the
 internal ODE solver are angular frequencies in rad/ns (hbar = 1); detuning axes
@@ -197,7 +197,7 @@ def compute_comparison(config: dict):
         "description": (
             "Zero-fit comparison of the nominal five-level cosine-DRAG model "
             "(Section IV C) against IQM Garnet 20-qubit ensemble Panel C "
-            "detuning sweeps (epsilon = 0, Delta/(2*pi) in [-9, 9] MHz)."
+            "detuning sweeps (eta = 0, Delta/(2*pi) in [-9, 9] MHz)."
         ),
         "model": {
             "source": "theory/data/figure3_parameters.json (five_level)",
@@ -356,7 +356,7 @@ def render_figure(results: dict, output_dir: Path) -> None:
             ax_a.set_ylim(0.41, 0.56)
             ax_a.set_xlabel(r"Detuning error $\Delta/2\pi$ [MHz]")
             ax_a.set_ylabel(r"Excited-state population $\langle P_1^{(q)}\rangle_q$")
-            ax_a.set_title(r"(a) Native $\mathrm{PRX}(\pi/2, 0)$ tilt ($\epsilon = 0$)", pad=8)
+            ax_a.set_title(r"(a) Native $\mathrm{PRX}(\pi/2, 0)$ tilt ($\eta = 0$)", pad=8)
             ax_a.minorticks_on()
             ax_a.grid(True, which="major", linestyle="-", alpha=0.3)
             ax_a.grid(True, which="minor", linestyle=":", alpha=0.2)
@@ -421,7 +421,7 @@ def render_figure(results: dict, output_dir: Path) -> None:
             ax_b.set_ylim(0.30, 0.70)
             ax_b.set_xlabel(r"Detuning error $\Delta/2\pi$ [MHz]")
             ax_b.set_ylabel(r"Excited-state population $\langle P_1^{(q)}\rangle_q$")
-            ax_b.set_title(r"(b) Nominal 5-level DRAG vs. IQM Garnet ($\epsilon = 0$)", pad=8)
+            ax_b.set_title(r"(b) Nominal 5-level DRAG vs. IQM Garnet ($\eta = 0$)", pad=8)
             ax_b.minorticks_on()
             ax_b.grid(True, which="major", linestyle="-", alpha=0.3)
             ax_b.grid(True, which="minor", linestyle=":", alpha=0.2)
