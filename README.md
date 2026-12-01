@@ -9,7 +9,7 @@ environments remain reproducible.
 | Section | Contents | Main entry point |
 |---|---|---|
 | [`experiment/`](experiment/) | Twelve archived IQM jobs, per-qubit and ensemble data, validation panels A–D | [`02_process_validate_iqm_data_publication.ipynb`](experiment/02_process_validate_iqm_data_publication.ipynb) |
-| [`theory/`](theory/) | Fixed phase lists, square-pulse checks for Figures 1–2, and finite-level DRAG simulation for Figure 3 | [`notebooks`](theory/notebooks) |
+| [`theory/`](theory/) | Fixed phase lists, square-pulse checks for Figures 1–2, finite-level DRAG simulation for Figure 3, and DRAG-vs-hardware detuning comparison | [`notebooks`](theory/notebooks) |
 | [`calibration/`](calibration/) | Two historical Garnet quality-metric JSON files and selected single-qubit plots | [`garnet_single_qubit_calibration.ipynb`](calibration/garnet_single_qubit_calibration.ipynb) |
 
 Use Python 3.12 for the pinned package versions. Each section can be run in its
@@ -52,6 +52,15 @@ against the archived Figure 3 grids (or a standalone full recomputation with
 python theory/scripts/reproduce_figure3.py --verify
 ```
 
+To verify the nominal five-level DRAG model of Section IV C against the
+archived IQM Garnet Panel C detuning sweeps ($\epsilon = 0$,
+$\Delta/2\pi \in [-9, 9]\,\mathrm{MHz}$) and regenerate the comparison figure
+and tables under `theory/results/drag_vs_hardware/`, run:
+
+```sh
+python theory/scripts/verify_drag_vs_hardware.py
+```
+
 The theory runner executes the fixed square-pulse and DRAG notebooks in
 fresh kernels. Figures 1–2 are written under `theory/results/figures_1_2/`;
 Figure 3 is written under `theory/results/figure_3/`. The Figure 3 calculation
@@ -83,11 +92,14 @@ The theory workflows use fixed inputs in `theory/data/pulses.json` (phase
 catalog) and `theory/data/figure3_parameters.json` (cosine-DRAG pulse,
 anharmonicity, and per-model calibration parameters). The Figures 1–2 notebook
 verifies every bivariate Taylor cancellation condition, evaluates the
-finite-disk areas, and regenerates the square-pulse contour panels. Figure 3
-compares two- and five-level transmon cosine-DRAG contours for UVH1s, UVH5s,
-UVH9s, and UVH13s, stores its numerical grids and diagnostics under
+finite-disk areas, and regenerates the square-pulse contour panels. Figure 3 compares two- and five-level transmon cosine-DRAG contours for UVH1s,
+UVH5s, UVH9s, and UVH13s, stores its numerical grids and diagnostics under
 `theory/results/figure_3/artifacts/iqm_drag/`, and records a separate
-three-level nominal-point leakage diagnostic.
+three-level nominal-point leakage diagnostic. The Section V model-to-hardware
+comparison is stored under `theory/results/drag_vs_hardware/` (figure
+`drag_vs_hardware_detuning.pdf`/`.png`, summary
+`detuning_comparison_summary.json`, and point-by-point table
+`detuning_comparison_curves.csv`).
 
 The calibration section retains PRX and readout errors, T1, Ramsey T2, and
 echo T2. Its data describe the device snapshots; they are not estimates of

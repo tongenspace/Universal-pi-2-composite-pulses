@@ -1,0 +1,114 @@
+{
+  "description": "Zero-fit comparison of the nominal five-level cosine-DRAG model (Section IV C) against IQM Garnet 20-qubit ensemble Panel C detuning sweeps (epsilon = 0, Delta/(2*pi) in [-9, 9] MHz).",
+  "model": {
+    "source": "theory/data/figure3_parameters.json (five_level)",
+    "levels": 5,
+    "duration_ns": 16.0,
+    "anharmonicity_MHz": -250.0,
+    "omega_ref_MHz": 31.25,
+    "omega0_MHz": 31.10647197193794,
+    "kappa": 0.9954071031020141,
+    "carrier_offset_MHz": -1.9247671624438605,
+    "beta_ns": -1.0695212175775366,
+    "q_over_i": -0.21,
+    "detuning_ratio_at_2p5_MHz": 0.08036912711461858,
+    "detuning_ratio_at_9_MHz": 0.28932885761262683,
+    "free_fit_parameters": 0
+  },
+  "native_primitive_slope": {
+    "window_MHz": [
+      -4.0,
+      4.0
+    ],
+    "measured_runs": {
+      "UVHs": {
+        "job_id": "01a0a597-81f1-7011-9024-b8d544cd9dd8",
+        "slope_per_MHz": -0.005371891595179771,
+        "full_sweep_rms_vs_five_level_drag": 0.006423740989983388
+      },
+      "UVHa": {
+        "job_id": "01a072a4-ca2f-7a62-a49e-a7eeaa1b8e17",
+        "slope_per_MHz": -0.005720549938725503,
+        "full_sweep_rms_vs_five_level_drag": 0.005995010594398434
+      },
+      "UVHd": {
+        "job_id": "01a0a57e-4c4f-7f82-af6d-66730fad5648",
+        "slope_per_MHz": -0.0054163049768518505,
+        "full_sweep_rms_vs_five_level_drag": 0.00703954138679594
+      }
+    },
+    "measured_mean_slope_per_MHz": -0.0055029155035857084,
+    "five_level_drag_slope_per_MHz": -0.0056218150901314184,
+    "real_drive_no_drag_slope_per_MHz": 1.221427333320812e-17
+  },
+  "uvhs_panel_c_comparison": {
+    "job_id": "01a0a597-81f1-7011-9024-b8d544cd9dd8",
+    "n_detuning_points": 41,
+    "detuning_range_MHz": [
+      -9.0,
+      9.0
+    ],
+    "sequences": {
+      "standard_pi_2": {
+        "catalog_name": "UVH1s",
+        "in_figure3": true,
+        "rms_deviation": 0.006423740989983388,
+        "max_abs_deviation": 0.01403937530843613,
+        "mean_signed_deviation": -0.005231587305404688,
+        "mean_sem": 0.004698671152984866,
+        "max_model_leakage": 2.3169152292144525e-06
+      },
+      "UVH5s": {
+        "catalog_name": "UVH5s",
+        "in_figure3": true,
+        "rms_deviation": 0.008951680229842903,
+        "max_abs_deviation": 0.01621032538285383,
+        "mean_signed_deviation": -0.007376001449773942,
+        "mean_sem": 0.007018760806596699,
+        "max_model_leakage": 2.2684555629906913e-05
+      },
+      "UVH7s": {
+        "catalog_name": "UVH7s",
+        "in_figure3": false,
+        "rms_deviation": 0.009731528430237639,
+        "max_abs_deviation": 0.026192319072131154,
+        "mean_signed_deviation": -0.004135676374476726,
+        "mean_sem": 0.007934812695843991,
+        "max_model_leakage": 4.4799493312573526e-05
+      },
+      "UVH9s": {
+        "catalog_name": "UVH9s",
+        "in_figure3": true,
+        "rms_deviation": 0.008895930643717444,
+        "max_abs_deviation": 0.015568161735300068,
+        "mean_signed_deviation": -0.00559902635882448,
+        "mean_sem": 0.007496909264681599,
+        "max_model_leakage": 3.962053206270117e-05
+      },
+      "UVH11s": {
+        "catalog_name": "UVH11s",
+        "in_figure3": false,
+        "rms_deviation": 0.008169046293975827,
+        "max_abs_deviation": 0.016412734115452354,
+        "mean_signed_deviation": 0.0001818127513217264,
+        "mean_sem": 0.009300462641473087,
+        "max_model_leakage": 1.7132413571160165e-05
+      },
+      "UVH13s": {
+        "catalog_name": "UVH13s",
+        "in_figure3": true,
+        "rms_deviation": 0.009101706969761788,
+        "max_abs_deviation": 0.015751806998315576,
+        "mean_signed_deviation": 0.008350208482366997,
+        "mean_sem": 0.008178336768228362,
+        "max_model_leakage": 3.825211233183727e-05
+      }
+    }
+  },
+  "versions": {
+    "python": "3.13.11",
+    "numpy": "2.4.2",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8"
+  }
+}

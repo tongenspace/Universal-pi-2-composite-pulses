@@ -32,6 +32,7 @@ jobs:
           cache-dependency-path: theory/requirements.txt
       - run: python -m pip install -r theory/requirements.txt
       - run: python -m pytest -q theory/tests
+      - run: python theory/scripts/verify_drag_vs_hardware.py --verify
       - run: python theory/scripts/execute_notebooks.py --require-figure3
       - uses: actions/upload-artifact@v4
         with:

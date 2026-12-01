@@ -1,4 +1,5 @@
 """Mathematical and numerical regression checks, independent of plot appearance."""
+import csv
 import json
 import numpy as np
 import pytest
@@ -181,3 +182,31 @@ def test_figure3_parameters_reproduce_archived_nominal_and_off_nominal_results()
         params = parameters_from_config(config, model_name)
         u_off = drag_primitive(amp, det, params, rtol=2e-12, atol=2e-14)
         assert_allclose(u_off, archive[f"check_propagators_{params.levels}"][sample_indices], atol=2e-9, rtol=0)
+
+
+def test_five_level_drag_matches_iqm_panel_c_detuning():
+    config = json.loads((ROOT / "data/figure3_parameters.json").read_text(encoding="utf-8"))
+    params = parameters_from_config(config, "five_level")
+    omega0_MHz = params.omega0 / (2 * np.pi) * 1000.0
+    csv_path = ROOT.parent / "experiment/data/processed/figure_data/01a0a597-81f1-7011-9024-b8d544cd9dd8.csv"
+    by_circuit = {}
+    with csv_path.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            by_circuit.setdefault(row["circuit"], []).append((float(row["detuning_MHz"]), float(row["p1_mean"])))
+    det_MHz = np.array([r[0] for r in by_circuit["standard_pi_2"]], dtype=float)
+    u5 = drag_primitive(np.ones_like(det_MHz), det_MHz / omega0_MHz, params, rtol=2e-12, atol=2e-14)
+
+    mask = np.abs(det_MHz) <= 4.0 + 1e-12
+    _, p1_prx_mod, _ = populations(u5, phases("UVH1s"))
+    slope_mod = np.polyfit(det_MHz[mask], p1_prx_mod[mask], 1)[0]
+    p1_prx_exp = np.array([r[1] for r in by_circuit["standard_pi_2"]], dtype=float)
+    slope_exp = np.polyfit(det_MHz[mask], p1_prx_exp[mask], 1)[0]
+    assert abs(slope_mod - (-0.00562)) < 5e-5
+    assert -0.0060 < slope_exp < -0.0050
+
+    for circuit, seq_name in (("standard_pi_2", "UVH1s"), ("UVH5s", "UVH5s"),
+                              ("UVH9s", "UVH9s"), ("UVH13s", "UVH13s")):
+        _, p1_mod, _ = populations(u5, phases(seq_name))
+        p1_exp = np.array([r[1] for r in by_circuit[circuit]], dtype=float)
+        rms = float(np.sqrt(np.mean((p1_exp - p1_mod) ** 2)))
+        assert rms < 0.01, f"{circuit} RMS {rms:.5f} >= 0.01"
