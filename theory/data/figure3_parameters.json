@@ -1,0 +1,50 @@
+{
+  "paper": "Universal pi/2 composite pulses",
+  "section": "Section IV C and Figure 3",
+  "duration_ns": 16.0,
+  "anharmonicity_MHz": -250.0,
+  "omega_ref_MHz": 31.25,
+  "envelope": "sin_squared",
+  "waveform_i_coefficient": 0.2,
+  "waveform_q_coefficient": -0.042,
+  "q_over_i": -0.21,
+  "drag_coefficient": 1.68,
+  "hamiltonian": "H/hbar = -Delta*n + A*n*(n-1)/2 + (c*a + conjugate(c)*a_dagger)/2, with c(t) = (Omega_I(t) + i*Omega_Q(t))*exp(i*phi) and A = 2*pi*anharmonicity_MHz/1000",
+  "envelopes": "Omega_I(t) = (Omega/Omega_0)*Omega_0*sin^2(pi*t/T) and Omega_Q(t) = beta_ns * dOmega_I/dt = q_over_i*(Omega/Omega_0)*Omega_0*sin(2*pi*t/T), where beta_ns = q_over_i*T/pi = drag_coefficient/A = -3.36/pi ns",
+  "detuning_definition": "Delta = omega_d - omega_01 = 2*pi*carrier_offset_MHz/1000 + (Delta_err/Omega_0)*Omega_0, where Omega_0 = kappa*pi/duration_ns",
+  "calibration_criterion": "Single 16 ns cosine-DRAG primitive (UVH1s) calibrated per level truncation to |U_10|^2 = 1/2 and alpha = arg(U_00 * conj(U_11))/2 = 0 at (Delta_err/Omega_0, Omega/Omega_0) = (0, 1)",
+  "contour_models": [
+    "two_level",
+    "five_level"
+  ],
+  "nominal_diagnostic_models": [
+    "two_level",
+    "three_level_nominal_diagnostic",
+    "five_level"
+  ],
+  "two_level": {
+    "levels": 2,
+    "kappa": 0.9960007359676135,
+    "carrier_offset_MHz": -2.755730694210675,
+    "carrier_offset_over_Omega_ref": -0.0881833822147416,
+    "beta_ns": -1.0695212175775366,
+    "omega0_MHz": 31.12502299898792
+  },
+  "five_level": {
+    "levels": 5,
+    "kappa": 0.9954071031020141,
+    "carrier_offset_MHz": -1.9247671624438605,
+    "carrier_offset_over_Omega_ref": -0.06159254919820353,
+    "beta_ns": -1.0695212175775366,
+    "omega0_MHz": 31.10647197193794
+  },
+  "three_level_nominal_diagnostic": {
+    "role": "Nominal-point leakage diagnostic only (not plotted in Figure 3 contours)",
+    "levels": 3,
+    "kappa": 0.9954003427720576,
+    "carrier_offset_MHz": -1.927070393878914,
+    "carrier_offset_over_Omega_ref": -0.06166625260412525,
+    "beta_ns": -1.0695212175775366,
+    "omega0_MHz": 31.1062607116268
+  }
+}

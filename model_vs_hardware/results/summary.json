@@ -1,0 +1,30 @@
+{
+  "n_curves": 72,
+  "rms_min": 0.003205876753342996,
+  "rms_median": 0.007770529071883189,
+  "rms_max": 0.014936788567465107,
+  "worst_curve": [
+    "A",
+    "a",
+    "UVH5a"
+  ],
+  "n_rms_below_0p01": 58,
+  "max_abs_residual": 0.02975339109918046,
+  "mean_signed_range": [
+    -0.014229701631844106,
+    0.010085651544097041
+  ],
+  "max_model_leakage": 0.00010718989850350378,
+  "native_slope_per_MHz": {
+    "model": -0.005621815090131492,
+    "measured": {
+      "s": -0.005371891595179771,
+      "a": -0.005720549938725503,
+      "d": -0.0054163049768518505
+    }
+  },
+  "phase_convention_test": {
+    "rms_max_unrestricted_tabulated": 0.014936788567465107,
+    "rms_max_unrestricted_negated": 0.23746551294434626
+  }
+}

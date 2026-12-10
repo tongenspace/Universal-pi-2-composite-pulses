@@ -1,0 +1,86 @@
+{
+  "binomial_se_single_qubit": 0.015625,
+  "binomial_se_mean_20_qubits": 0.0034938562148434213,
+  "per_qubit_nominal_native": [
+    0.4384765625,
+    0.5380859375
+  ],
+  "per_qubit_nominal_composite": [
+    0.32421875,
+    0.6259765625
+  ],
+  "per_qubit_nominal_composite_without_QB7_QB12": [
+    0.419921875,
+    0.5634765625
+  ],
+  "prx_error_top3": {
+    "2026-09-05": [
+      "QB13",
+      "QB7",
+      "QB12"
+    ],
+    "2026-09-15": [
+      "QB12",
+      "QB7",
+      "QB2"
+    ]
+  },
+  "QB7_QB12_in_top3_both_days": true,
+  "QB7_in_top2_both_days": true,
+  "native_max_dev_eta_le_0p1": 0.07578125000000002,
+  "native_max_dev_eta_le_0p2": 0.15947265625,
+  "composites_within_0p02_count": 14,
+  "composites_total": 15,
+  "composites_above_0p02_for_eta_le_0p1": {
+    "UVH5a": 0.0254
+  },
+  "N_ge_8_max_dev_full_sweep": {
+    "UVH8a": 0.03154296875000001,
+    "UVH8d": 0.0244140625,
+    "UVH11s": 0.02197265625,
+    "UVH13s": 0.016308593750000044,
+    "UVH9s": 0.019433593749999978
+  },
+  "largest_dev_full_sweep": {
+    "UVH4d": 0.0477,
+    "UVH5a": 0.0475,
+    "UVH4a": 0.0439,
+    "UVH7s": 0.037,
+    "UVH5d": 0.0368
+  },
+  "model_max_dev_for_largest": {
+    "UVH4d": 0.047,
+    "UVH5a": 0.0307,
+    "UVH4a": 0.0408,
+    "UVH7s": 0.0395,
+    "UVH5d": 0.0282
+  },
+  "native_slope_per_MHz_measured": {
+    "s": -0.005371891595179771,
+    "a": -0.005720549938725503,
+    "d": -0.0054163049768518505
+  },
+  "rms_range": [
+    0.003205876753342996,
+    0.014936788567465107
+  ],
+  "sequence_duration_ns": [
+    64.0,
+    208.0
+  ],
+  "T2_ramsey_us_min_median": [
+    3.682903790050821,
+    9.414261889058544
+  ],
+  "T1_us_min_median": [
+    9.774326170347,
+    41.95266663999874
+  ],
+  "coherence_over_longest_sequence_min": 17.706268221398176,
+  "plateau_offset_range": [
+    -0.018463541666666694,
+    0.01033203125000004
+  ],
+  "UVH13s_offset": 0.01033203125000004,
+  "UVH13s_offset_without_QB7": 0.004464775219298223
+}
